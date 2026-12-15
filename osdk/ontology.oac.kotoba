@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2511
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.systemsanalysisisco2511.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2511")
+  (:iri-base "https://itonami.cloud/ns/systems-analysis-isco-2511#")
+
+  (class :systems-analysis-isco-2511/Requirement
+    (:extends [:kotoba/Resource])
+    (:implements [:systems-analysis-isco-2511/DomainGovernedArtifact])
+    (:primary-key :systems-analysis-isco-2511/entityId)
+    (:required [:systems-analysis-isco-2511/entityId :systems-analysis-isco-2511/title :systems-analysis-isco-2511/description :systems-analysis-isco-2511/priority :systems-analysis-isco-2511/registeredAt :systems-analysis-isco-2511/isActive])
+    (:invariant "For all requirements r in Requirement, exists coverage c in CoverageRecord where c.requirement == r and c.coverageStatus == 'covered'.")
+    (:meaning "Hard invariant enforcing that every registered requirement maps to a non-empty set of registered components."))
+
+  (class :systems-analysis-isco-2511/Component
+    (:extends [:kotoba/Resource])
+    (:implements [:systems-analysis-isco-2511/DomainGovernedArtifact])
+    (:primary-key :systems-analysis-isco-2511/entityId)
+    (:required [:systems-analysis-isco-2511/entityId :systems-analysis-isco-2511/name :systems-analysis-isco-2511/version :systems-analysis-isco-2511/coverageRatio :systems-analysis-isco-2511/registeredAt :systems-analysis-isco-2511/isVerified])
+    (:invariant "For all coverage records c in CoverageRecord, c.component is a member of the registered Component set.")
+    (:meaning "Ensures coverage mappings only reference valid registered components."))
+
+  (class :systems-analysis-isco-2511/CoverageRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:systems-analysis-isco-2511/DomainGovernedArtifact])
+    (:primary-key :systems-analysis-isco-2511/entityId)
+    (:required [:systems-analysis-isco-2511/entityId :systems-analysis-isco-2511/coverageStatus :systems-analysis-isco-2511/confidence :systems-analysis-isco-2511/verifiedAt :systems-analysis-isco-2511/isDeterministic])
+    (:invariant "For all governance decisions g in GovernanceDecision where g.decision == 'commit', g.isApproved must be true.")
+    (:meaning "Requires human approval interrupt before any commit decision is finalized."))
+
+  (class :systems-analysis-isco-2511/AdvisoryOpinion
+    (:extends [:kotoba/Resource])
+    (:implements [:systems-analysis-isco-2511/DomainGovernedArtifact])
+    (:primary-key :systems-analysis-isco-2511/entityId)
+    (:required [:systems-analysis-isco-2511/entityId :systems-analysis-isco-2511/recommendation :systems-analysis-isco-2511/riskScore :systems-analysis-isco-2511/producedAt :systems-analysis-isco-2511/requiresApproval])
+    (:invariant "For all ledger entries l in LedgerEntry, l.isImmutable must be true and l.recordedAt must not change after initial write.")
+    (:meaning "Guarantees that ledger entries are append-only and never modified after recording."))
+
+  (class :systems-analysis-isco-2511/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:systems-analysis-isco-2511/DomainGovernedArtifact])
+    (:primary-key :systems-analysis-isco-2511/entityId)
+    (:required [:systems-analysis-isco-2511/entityId :systems-analysis-isco-2511/decision :systems-analysis-isco-2511/rationale :systems-analysis-isco-2511/decidedAt :systems-analysis-isco-2511/isApproved])
+    (:invariant "For all advisory opinions a in AdvisoryOpinion where a.requiresApproval is true, a must have a corresponding GovernanceDecision with isAppro")
+    (:meaning "Routes advisory opinions that require approval through the human-approval interrupt in the langgraph pipeline."))
+
+  (class :systems-analysis-isco-2511/LedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:systems-analysis-isco-2511/DomainGovernedArtifact])
+    (:primary-key :systems-analysis-isco-2511/entityId)
+    (:required [:systems-analysis-isco-2511/entityId :systems-analysis-isco-2511/phase :systems-analysis-isco-2511/actorId :systems-analysis-isco-2511/recordedAt :systems-analysis-isco-2511/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit ledger entry recording a state transition in the governance pipeline."))
+
+  (relation :systems-analysis-isco-2511/requirementCoverage
+    (:from :systems-analysis-isco-2511/Requirement)
+    (:to :systems-analysis-isco-2511/CoverageRecord)
+    (:foreign-key :systems-analysis-isco-2511/entityId))
+
+  (relation :systems-analysis-isco-2511/componentSatisfies
+    (:from :systems-analysis-isco-2511/Component)
+    (:to :systems-analysis-isco-2511/CoverageRecord)
+    (:foreign-key :systems-analysis-isco-2511/entityId))
+
+  (relation :systems-analysis-isco-2511/advisoryToDecision
+    (:from :systems-analysis-isco-2511/AdvisoryOpinion)
+    (:to :systems-analysis-isco-2511/GovernanceDecision)
+    (:foreign-key :systems-analysis-isco-2511/entityId))
+
+  (relation :systems-analysis-isco-2511/decisionLedger
+    (:from :systems-analysis-isco-2511/GovernanceDecision)
+    (:to :systems-analysis-isco-2511/LedgerEntry)
+    (:foreign-key :systems-analysis-isco-2511/entityId))
+
+  (relation :systems-analysis-isco-2511/requirementAdvisory
+    (:from :systems-analysis-isco-2511/Requirement)
+    (:to :systems-analysis-isco-2511/AdvisoryOpinion)
+    (:foreign-key :systems-analysis-isco-2511/entityId))
+
+  (action :systems-analysis-isco-2511/register-requirement
+    (:target :systems-analysis-isco-2511/Requirement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new requirement into the coverage system, triggering totality validation."))
+
+  (action :systems-analysis-isco-2511/verify-coverage
+    (:target :systems-analysis-isco-2511/CoverageRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs deterministic coverage totality check on a requirement-component mapping."))
+
+  (action :systems-analysis-isco-2511/produce-advisory
+    (:target :systems-analysis-isco-2511/AdvisoryOpinion)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates an advisory opinion for a requirement based on current coverage state."))
+
+  (action :systems-analysis-isco-2511/govern-decision
+    (:target :systems-analysis-isco-2511/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates an advisory opinion and produces a commit or hold governance decision."))
+
+  (action :systems-analysis-isco-2511/record-ledger-entry
+    (:target :systems-analysis-isco-2511/LedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the governance ledger for a state transition."))
+
+)
