@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoverageRecord } from './CoverageRecord.js';
+import type { Isco2511SchemeEntry } from './Isco2511SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Component {
+export namespace Isco2511Receipt {
   export type PropertyKeys =
-    | 'coverageRatio'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'name'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'version';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coverageRecords: CoverageRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2511SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageRatio'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageRatio: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace Component {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace Component {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'ReceiptId'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace Component {
     /**
      *   property status: active
      *
-     *   display name: 'Version'
+     *   display name: 'VerifiedAt'
      */
-    readonly version: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Component, Component.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2511Receipt, Isco2511Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Component.Props = keyof Component.Props,
-  > = $Osdk.Instance<Component, OPTIONS, K>;
+    K extends keyof Isco2511Receipt.Props = keyof Isco2511Receipt.Props,
+  > = $Osdk.Instance<Isco2511Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Component.Props = keyof Component.Props,
+    K extends keyof Isco2511Receipt.Props = keyof Isco2511Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Component extends $ObjectTypeDefinition {
+export interface Isco2511Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Component';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2511Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Component.ObjectSet;
-    props: Component.Props;
-    linksType: Component.Links;
-    strictProps: Component.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'Component';
-    description: 'A registered software or system component that can satisfy requirements.';
-    displayName: 'Component';
+    objectSet: Isco2511Receipt.ObjectSet;
+    props: Isco2511Receipt.Props;
+    linksType: Isco2511Receipt.Links;
+    strictProps: Isco2511Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2511Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2511.';
+    displayName: 'ISCO-2511 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface Component extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coverageRecords: $ObjectMetadata.Link<CoverageRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2511SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageRatio'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface Component extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface Component extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'ReceiptId'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface Component extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Version'
+       *   display name: 'VerifiedAt'
        */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.Component';
+    rid: 'ri.Isco2511Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Component = {
+export const Isco2511Receipt = {
   type: 'object',
-  apiName: 'Component',
+  apiName: 'Isco2511Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Component',
+    rid: 'ri.Isco2511Receipt',
   },
-} satisfies Component & { internalDoNotUseMetadata: { rid: string } } as Component;
+} satisfies Isco2511Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2511Receipt;

@@ -1,6 +1,6 @@
-export { AdvisoryOpinion } from './objects/AdvisoryOpinion.js';
-export { Component } from './objects/Component.js';
-export { CoverageRecord } from './objects/CoverageRecord.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { LedgerEntry } from './objects/LedgerEntry.js';
-export { Requirement } from './objects/Requirement.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2511ConceptNode } from './objects/Isco2511ConceptNode.js';
+export { Isco2511CrosswalkEdge } from './objects/Isco2511CrosswalkEdge.js';
+export { Isco2511Receipt } from './objects/Isco2511Receipt.js';
+export { Isco2511SchemeEntry } from './objects/Isco2511SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
